@@ -1,0 +1,178 @@
+:root {
+  --black: #000000;
+  --green: #7931ff;
+  --pink: #3de9e3;
+}
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  transition:
+    opacity 1s ease-out,
+    visibility 1s ease-out;
+  cursor: pointer;
+}
+
+#overlay-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  z-index: -4;
+}
+
+#overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.title {
+  font-size: 8rem;
+  /* letter-spacing: 0.2rem; */
+  /* border: 1px solid white; */
+  padding: 1rem 3rem;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  font-family: "Cormorant Upright", serif;
+  color: white;
+  z-index: 1;
+  position: relative;
+}
+/* .title:hover {
+  background: white;
+  color: black;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+} */
+
+.sub-text {
+  font-size: 0.9rem;
+  font-family: "Hanuman", serif;
+  /* font-style: italic; */
+  color: #999;
+  z-index: 1;
+}
+
+.instructions-container {
+  position: absolute;
+  bottom: 5%;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  z-index: 1;
+}
+
+#quote {
+  position: absolute;
+  top: 5%;
+  width: 100%;
+  text-align: center;
+  font-style: italic;
+}
+
+/* #sub {
+  position: absolute;
+  bottom: 5%;
+} */
+
+#overlay model-viewer {
+  position: absolute;
+  top: 60%;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.4;
+  filter: drop-shadow(0 0 30px rgb(199, 255, 255));
+  --poster-color: transparent;
+}
+
+#overlay canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3 !important;
+  pointer-events: none;
+}
+
+.ball {
+  border-radius: 50%;
+  width: 1000px;
+  height: 1000px;
+  filter: blur(300px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  z-index: -2;
+  pointer-events: none;
+  transition: background-color 1s ease-in-out;
+  opacity: 0.2;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(100vw, 50vh);
+  }
+  50% {
+    transform: translate(50vw, 100vh);
+  }
+  75% {
+    transform: translate(-10vw, 40vh);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+#ball1 {
+  background-color: var(--black);
+  animation: float 20s infinite linear;
+}
+
+#ball2 {
+  background-color: var(--green);
+  animation: float 25s infinite reverse;
+}
+
+#ball3 {
+  background-color: var(--pink);
+  animation: float 22s infinite reverse;
+}

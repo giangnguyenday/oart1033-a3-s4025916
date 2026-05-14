@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASTRAS</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanuman:wght@300&family=Playfair+Display:ital@1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Upright&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"
+    ></script>
+  </head>
+  <body>
+    <div id="overlay">
+      <div id="overlay-bg"></div>
+      <div id="ball1" class="ball"></div>
+      <div id="ball2" class="ball"></div>
+      <div id="ball3" class="ball"></div>
+      <model-viewer
+        src="ns.glb"
+        alt="Neutron Star Model"
+        auto-rotate
+        camera-controls="false"
+        disable-zoom
+        disable-pan
+        interaction-prompt="none"
+        field-of-view="35deg"
+      >
+      </model-viewer>
+      <div class="sub-text" id="quote">
+        "The cosmos is within us. We are made of star stuff." - Carl Sagan
+      </div>
+      <div class="title">ASTRAS</div>
+      <div class="instructions-container">
+        <div class="sub-text">Use headphones for the best experience.</div>
+        <div class="sub-text">Click anywhere to begin.</div>
+        <div class="sub-text">Try to interact with moving objects.</div>
+      </div>
+    </div>
+
+    <audio id="bg-music" src="Sonification.mp3" loop></audio>
+    <iframe id="content-frame" src="birth.html" allow="fullscreen"></iframe>
+
+    <script src="index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASTRAS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Upright&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="life.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanuman:wght@300&family=Playfair+Display:ital@1&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"
+    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  </head>
+  <body>
+    <div id="ball1" class="ball"></div>
+    <div id="ball2" class="ball"></div>
+    <div id="ball3" class="ball"></div>
+    <div class="container">
+      <header>
+        <div class="title-section">
+          <!-- <span class="title-line"></span> -->
+          <h1 class="title-text">Life</h1>
+          <!-- <span class="title-line"></span> -->
+        </div>
+
+        <nav class="tabs">
+          <div class="tabs-left">
+            <button class="tab" id="home-btn">Home</button>
+            <button class="tab" id="fullscreen-btn">Full-screen</button>
+            <button class="tab" id="music-btn">Music</button>
+          </div>
+
+          <div class="tabs-right">
+            <button class="tab" id="birth-btn">Birth</button>
+            <button class="tab active" id="life-btn">Life</button>
+            <button class="tab" id="death-btn">Death</button>
+          </div>
+        </nav>
+      </header>
+
+      <main class="content">
+        <aside class="instruction-box">
+          <p>COORDINATES</p>
+          <div class="coordinates-display">
+            <div class="coord-row">
+              <span>X:</span> <span id="coord-x">0.00</span>
+            </div>
+            <div class="coord-row">
+              <span>Y:</span> <span id="coord-y">0.00</span>
+            </div>
+            <div class="coord-row">
+              <span>Z:</span> <span id="coord-z">0.00</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="star-container">
+          <model-viewer
+            id="main-star"
+            src="atxi.glb"
+            alt="Main Star"
+            auto-rotate
+            camera-controls
+            touch-action="none"
+            exposure="1.2"
+          >
+          </model-viewer>
+
+          <div class="zoom-preview">
+            <model-viewer
+              id="detail-star"
+              src="atxi.glb"
+              interaction-prompt="none"
+              style="width: 100%; height: 100%"
+            >
+            </model-viewer>
+          </div>
+        </div>
+        <img id="muiten1" src="Images/Arrow.svg" alt="Arrow" />
+        <aside class="information-box">
+          <h3>INFORMATION</h3>
+          <div class="info-text">
+            <p>
+              High core heat triggers nuclear fusion, releasing energy that
+              resists gravity.
+            </p>
+            <p>This Main Sequence is the star's longest, most stable phase.</p>
+            <p>
+              Mass determines fate: low-mass stars (Red Giants) burn slowly for
+              billions of years, while high-mass stars (Red Super Giants) burn
+              violently, lasting only millions.
+            </p>
+          </div>
+        </aside>
+        <img id="muiten2" src="Images/Arrow1.svg" alt="Arrow" />
+      </main>
+      <img id="muiten3" src="Images/Arrow2.svg" alt="Arrow" />
+      <footer>
+        <div class="subtitle-box">
+          <div class="corner top-left"></div>
+          <div class="corner top-right"></div>
+          <div class="corner bottom-left"></div>
+          <div class="corner bottom-right"></div>
+          <p>You are staring at a Main Sequence Star.</p>
+          <p>
+            The <span>Death</span> stage will change base on your decision.
+            Which one do you want to observe?
+          </p>
+          <p>
+            A <a href="wd.html" class="nav-link">White Dwarf</a>, a
+            <a href="bh.html" class="nav-link">Black Hole</a>, or a
+            <a href="ns.html" class="nav-link">Neutron Star</a>?
+          </p>
+        </div>
+      </footer>
+    </div>
+    <script src="life.js"></script>
+  </body>
+</html>
